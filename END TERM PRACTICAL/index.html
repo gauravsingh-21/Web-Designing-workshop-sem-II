@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Converter</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+.container{
+    width:400px;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+input,
+select,
+button{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+button{
+    background:#2196f3;
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#1976d2;
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    text-align:center;
+    background:#f5f9ff;
+    border-radius:8px;
+    font-size:22px;
+    font-weight:bold;
+    color:#1976d2;
+}
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+<script>
+const e = React.createElement;
+
+function App() {
+    const [temperature, setTemperature] = React.useState("");
+    const [fromUnit, setFromUnit] = React.useState("Celsius");
+    const [toUnit, setToUnit] = React.useState("Fahrenheit");
+    const [result, setResult] = React.useState("");
+
+    function convert() {
+        const temp = parseFloat(temperature);
+
+        if (isNaN(temp)) {
+            setResult("Please enter a valid number");
+            return;
+        }
+
+        let celsius;
+
+        if (fromUnit === "Celsius") {
+            celsius = temp;
+        } else if (fromUnit === "Fahrenheit") {
+            celsius = (temp - 32) * 5 / 9;
+        } else {
+            celsius = temp - 273.15;
+        }
+
+        let converted;
+
+        if (toUnit === "Celsius") {
+            converted = celsius;
+        } else if (toUnit === "Fahrenheit") {
+            converted = (celsius * 9 / 5) + 32;
+        } else {
+            converted = celsius + 273.15;
+        }
+
+        setResult(converted.toFixed(2) + " " + toUnit);
+    }
+
+    return e("div",
+        { className: "container" },
+        [
+            e("h1", { key: 1 }, "🌡 Temperature Converter"),
+
+            e("input", {
+                key: 2,
+                type: "number",
+                placeholder: "Enter temperature",
+                value: temperature,
+                onChange: (ev) => setTemperature(ev.target.value)
+            }),
+
+            e("select", {
+                key: 3,
+                value: fromUnit,
+                onChange: (ev) => setFromUnit(ev.target.value)
+            }, [
+                e("option", { key: "c1" }, "Celsius"),
+                e("option", { key: "f1" }, "Fahrenheit"),
+                e("option", { key: "k1" }, "Kelvin")
+            ]),
+
+            e("select", {
+                key: 4,
+                value: toUnit,
+                onChange: (ev) => setToUnit(ev.target.value)
+            }, [
+                e("option", { key: "c2" }, "Celsius"),
+                e("option", { key: "f2" }, "Fahrenheit"),
+                e("option", { key: "k2" }, "Kelvin")
+            ]),
+
+            e("button", {
+                key: 5,
+                onClick: convert
+            }, "Convert"),
+
+            e("div", {
+                key: 6,
+                className: "result"
+            }, result || "Result will appear here")
+        ]
+    );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(React.createElement(App));
+</script>
+
+</body>
+</html>
